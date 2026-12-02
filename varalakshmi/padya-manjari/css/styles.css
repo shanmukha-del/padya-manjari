@@ -1,0 +1,352 @@
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior: none;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================
+   SPLASH SCREEN (Clean, Attractive, Zero Clutter, Zero Emojis)
+   ========================================================= */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #801323 0%, #5d0012 52%, #3a000b 100%);
+  color: #fff8f5;
+  transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1), visibility 700ms ease;
+  cursor: pointer;
+}
+
+#splash-screen.splash-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2.5rem;
+  max-width: 460px;
+  width: calc(100% - 2.5rem);
+  border: 1px solid rgba(255, 223, 152, 0.28);
+  border-radius: 4px;
+  background: rgba(58, 0, 11, 0.35);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 0 32px rgba(254, 206, 87, 0.06);
+  animation: splashEnter 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-frame::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(255, 223, 152, 0.16);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+@keyframes splashEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.splash-shimmer-bar {
+  width: 140px;
+  height: 2px;
+  background: rgba(255, 223, 152, 0.18);
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.splash-shimmer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 60%;
+  background: linear-gradient(90deg, transparent, #fece57, #fff0b3, #fece57, transparent);
+  animation: splashShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes splashShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+/* =========================================================
+   BOOKMARK RIBBON & SWING PHYSICS (Exact Stitch CSS)
+   ========================================================= */
+.ribbon-fishtail {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 86%, 0% 100%);
+}
+
+@keyframes gentle-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.2deg); }
+}
+
+.hover-sway:hover:not(.animating-swing) {
+  animation: gentle-sway 2.4s ease-in-out infinite;
+}
+
+@keyframes ribbonSwingNext {
+  0% { transform-origin: top center; transform: rotate(0deg) skewX(0deg); }
+  18% { transform: rotate(-16deg) skewX(4.5deg); }
+  38% { transform: rotate(12deg) skewX(-3.5deg); }
+  58% { transform: rotate(-7deg) skewX(2deg); }
+  75% { transform: rotate(3.5deg) skewX(-1deg); }
+  88% { transform: rotate(-1.5deg) skewX(0.5deg); }
+  100% { transform: rotate(0deg) skewX(0deg); }
+}
+
+@keyframes ribbonSwingPrev {
+  0% { transform-origin: top center; transform: rotate(0deg) skewX(0deg); }
+  18% { transform: rotate(16deg) skewX(-4.5deg); }
+  38% { transform: rotate(-12deg) skewX(3.5deg); }
+  58% { transform: rotate(7deg) skewX(-2deg); }
+  75% { transform: rotate(-3.5deg) skewX(1deg); }
+  88% { transform: rotate(1.5deg) skewX(-0.5deg); }
+  100% { transform: rotate(0deg) skewX(0deg); }
+}
+
+.swing-next {
+  animation: ribbonSwingNext 1.35s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+}
+
+.swing-prev {
+  animation: ribbonSwingPrev 1.35s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+}
+
+/* =========================================================
+   3D REALISTIC PAGE CURL LEAF ANIMATIONS (Exact Stitch CSS)
+   ========================================================= */
+.book-stage-3d {
+  perspective: 2000px;
+  perspective-origin: center 50%;
+}
+
+.turning-leaf-container {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 35;
+  display: none !important;
+}
+
+.turning-leaf-container.active {
+  display: block !important;
+}
+
+.turning-leaf-next {
+  right: 0;
+  transform-origin: left center;
+  animation: curlTurnNext 900ms cubic-bezier(0.4, 0.08, 0.2, 1) forwards;
+}
+
+.turning-leaf-prev {
+  left: 0;
+  transform-origin: right center;
+  animation: curlTurnPrev 900ms cubic-bezier(0.4, 0.08, 0.2, 1) forwards;
+}
+
+@keyframes curlTurnNext {
+  0% {
+    transform: rotateY(0deg) rotateZ(0deg) skewY(0deg);
+  }
+  25% {
+    transform: rotateY(-36deg) rotateZ(-2.5deg) skewY(2deg);
+  }
+  60% {
+    transform: rotateY(-115deg) rotateZ(-3.8deg) skewY(-2.5deg);
+  }
+  85% {
+    transform: rotateY(-162deg) rotateZ(-1.2deg) skewY(-0.8deg);
+  }
+  100% {
+    transform: rotateY(-180deg) rotateZ(0deg) skewY(0deg);
+  }
+}
+
+@keyframes curlTurnPrev {
+  0% {
+    transform: rotateY(0deg) rotateZ(0deg) skewY(0deg);
+  }
+  25% {
+    transform: rotateY(36deg) rotateZ(2.5deg) skewY(-2deg);
+  }
+  60% {
+    transform: rotateY(115deg) rotateZ(3.8deg) skewY(2.5deg);
+  }
+  85% {
+    transform: rotateY(162deg) rotateZ(1.2deg) skewY(0.8deg);
+  }
+  100% {
+    transform: rotateY(180deg) rotateZ(0deg) skewY(0deg);
+  }
+}
+
+.leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 0.125rem;
+  overflow: hidden;
+}
+
+.leaf-back {
+  transform: rotateY(180deg);
+}
+
+.curl-shadow-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.turning-leaf-next .curl-front-shadow {
+  background: linear-gradient(to right, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.12) 18%, rgba(255,255,255,0.4) 38%, transparent 75%);
+  animation: dynamicCurlLightingNext 900ms cubic-bezier(0.4, 0.08, 0.2, 1) forwards;
+}
+
+.turning-leaf-next .curl-back-shadow {
+  background: linear-gradient(to left, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.12) 20%, rgba(255,255,255,0.45) 45%, transparent 80%);
+  animation: dynamicCurlLightingBack 900ms cubic-bezier(0.4, 0.08, 0.2, 1) forwards;
+}
+
+.turning-leaf-prev .curl-front-shadow {
+  background: linear-gradient(to left, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.12) 18%, rgba(255,255,255,0.4) 38%, transparent 75%);
+  animation: dynamicCurlLightingNext 900ms cubic-bezier(0.4, 0.08, 0.2, 1) forwards;
+}
+
+.turning-leaf-prev .curl-back-shadow {
+  background: linear-gradient(to right, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.12) 20%, rgba(255,255,255,0.45) 45%, transparent 80%);
+  animation: dynamicCurlLightingBack 900ms cubic-bezier(0.4, 0.08, 0.2, 1) forwards;
+}
+
+@keyframes dynamicCurlLightingNext {
+  0% { opacity: 0; }
+  25% { opacity: 0.85; }
+  49% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes dynamicCurlLightingBack {
+  0% { opacity: 0; }
+  50% { opacity: 0; }
+  52% { opacity: 1; }
+  80% { opacity: 0.75; }
+  100% { opacity: 0.08; }
+}
+
+.cast-page-shadow {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+}
+
+.cast-page-shadow.cast-left {
+  left: 0;
+}
+
+.cast-page-shadow.cast-right {
+  right: 0;
+}
+
+@keyframes castShadowSweepNext {
+  0% { opacity: 0.45; transform: scaleX(0.2); transform-origin: left center; }
+  50% { opacity: 0.35; transform: scaleX(0.7); transform-origin: left center; }
+  100% { opacity: 0; transform: scaleX(1); transform-origin: left center; }
+}
+
+@keyframes castShadowSweepPrev {
+  0% { opacity: 0.45; transform: scaleX(0.2); transform-origin: right center; }
+  50% { opacity: 0.35; transform: scaleX(0.7); transform-origin: right center; }
+  100% { opacity: 0; transform: scaleX(1); transform-origin: right center; }
+}
+
+.animate-cast-shadow-next {
+  background: linear-gradient(to right, rgba(20,8,10,0.55), rgba(20,8,10,0.1) 70%, transparent);
+  animation: castShadowSweepNext 900ms ease-out forwards;
+}
+
+.animate-cast-shadow-prev {
+  background: linear-gradient(to left, rgba(20,8,10,0.55), rgba(20,8,10,0.1) 70%, transparent);
+  animation: castShadowSweepPrev 900ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turning-leaf-next,
+  .turning-leaf-prev,
+  .swing-next,
+  .swing-prev,
+  .animate-cast-shadow-next,
+  .animate-cast-shadow-prev,
+  .splash-frame,
+  .splash-shimmer-bar::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   FULLSCREEN READER MODE POLISH (Laptop & Mobile)
+   ========================================================= */
+body.is-fullscreen header,
+body.is-fullscreen footer {
+  display: none !important;
+}
+
+body.is-fullscreen main {
+  padding-top: 1rem !important;
+  min-height: 100vh !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+body.is-fullscreen #reader-view > section {
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+body.is-fullscreen #left-folio,
+body.is-fullscreen #right-folio {
+  min-height: 460px;
+}
